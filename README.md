@@ -73,3 +73,8 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/MedSec-Lab/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — Durable local anti-replay demonstration
+
+Adds optional SQLite replay storage with atomic nonce claims, expiry, capacity limits, clock-rollback rejection and fail-closed database errors. Tests cover simultaneous submissions across receiver instances and restart persistence. It is an educational local mechanism, not a distributed security architecture; protect the database and signing keys separately. No external traffic or attack is performed.
