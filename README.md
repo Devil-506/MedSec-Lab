@@ -38,6 +38,10 @@ flowchart LR
 
 Per-device secret → canonical JSON → HMAC → timestamp and signature validation → thread-safe nonce cache. Threat model: tampering, unknown senders and replay in one receiver process. HMAC does not encrypt data. Production requires TLS, key rotation, secure provisioning, persistent anti-replay state and bounded resource use. Synthetic local traffic only.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Checks use 1 for pass and 0 for failure.
+
 ## Reproduce the validation
 
 Hardened the replay cache with bounded capacity, heap-based expiry, strict hexadecimal nonce/signature validation and a maximum canonical body size. The validation suite checks 32 concurrent duplicate submissions, expiry, capacity exhaustion and malformed messages. This does not provide encryption or distributed replay protection.
