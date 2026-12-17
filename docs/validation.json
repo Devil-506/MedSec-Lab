@@ -1,0 +1,15 @@
+{
+  "parallel_attempts": 32,
+  "accepted_duplicates_including_original": 1,
+  "checks": {
+    "concurrent_duplicate_accepted_once": true,
+    "second_distinct_accepted": true,
+    "capacity_fails_closed": true,
+    "expired_message_rejected": true,
+    "new_message_after_expiry": true,
+    "oversized_message_rejected": true,
+    "invalid_nonce_rejected": true
+  },
+  "all_passed": true,
+  "warning": "Process-local security demonstration only; restart, clock rollback, transport security and distributed replay state are out of scope."
+}
