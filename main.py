@@ -25,10 +25,11 @@ class Receiver:
         self.seen={}
         self.expirations=[]
         self.lock=threading.Lock()
+        self.latest_now=None
 
     def verify(self,message,now=None):
-        now=int(time.time() if now is None else now)
         try:
+            now=int(time.time() if now is None else now)
             if not isinstance(message,dict) or set(message)!= {'device','timestamp','nonce','payload','signature'}:
                 return False
             device=message['device'];ts=message['timestamp'];nonce=message['nonce'];sig=message['signature']
@@ -45,6 +46,10 @@ class Receiver:
             if not hmac.compare_digest(sig,hmac.new(self.keys[device],encoded,hashlib.sha256).hexdigest()):
                 return False
             with self.lock:
+                # A rollback could otherwise reopen an expired nonce's validity window.
+                if self.latest_now is not None and now<self.latest_now:
+                    return False
+                self.latest_now=now
                 while self.expirations and self.expirations[0][0]<now:
                     _,identity=heapq.heappop(self.expirations)
                     self.seen.pop(identity,None)
@@ -55,7 +60,7 @@ class Receiver:
                 self.seen[identity]=expiry
                 heapq.heappush(self.expirations,(expiry,identity))
             return True
-        except (KeyError,TypeError,ValueError,AttributeError,RecursionError):
+        except (KeyError,TypeError,ValueError,AttributeError,RecursionError,OverflowError):
             return False
 
 if __name__=='__main__':
